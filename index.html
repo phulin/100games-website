@@ -9,17 +9,22 @@
 <meta property="og:description" content="100 minutes. 100 games. A towering monument to AI slop." />
 <meta property="og:url" content="https://100games.lol" />
 <meta name="theme-color" content="#0a0a0a" />
-<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22><text y=%22.9em%22 font-size=%2256%22>100</text></svg>" />
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22><text y=%22.9em%22 font-size=%2256%22>💯</text></svg>" />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT,WONK@9..144,400;9..144,600;9..144,800;9..144,900&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
 <style>
   :root {
-    --bg: #0a0a0a;
-    --fg: #f2f2f2;
-    --dim: #8a8a8a;
-    --accent: #ff3b30;
-    --accent-soft: #ffb3ae;
-    --rule: #222;
-    --mono: ui-monospace, "SF Mono", "JetBrains Mono", Menlo, Consolas, monospace;
-    --serif: "Iowan Old Style", "Palatino Linotype", "URW Palladio L", P052, Palatino, "Book Antiqua", serif;
+    --bg: #0b0b0c;
+    --bg-2: #131316;
+    --fg: #f4f3ef;
+    --dim: #8b8a85;
+    --rule: #232227;
+    --accent: #ff4d2e;
+    --accent-soft: #ffd0c2;
+    --paper: #f4f3ef;
+    --serif: "Fraunces", "Iowan Old Style", "Palatino Linotype", Palatino, serif;
+    --mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
   }
   * { box-sizing: border-box; }
   html, body { margin: 0; padding: 0; background: var(--bg); color: var(--fg); }
@@ -29,126 +34,352 @@
     line-height: 1.55;
     -webkit-font-smoothing: antialiased;
     text-rendering: optimizeLegibility;
+    overflow-x: hidden;
   }
-  main { max-width: 720px; margin: 0 auto; padding: 56px 28px 96px; }
-  header {
+  a { color: inherit; }
+  ::selection { background: var(--accent); color: var(--bg); }
+
+  /* ---- Top bar ---- */
+  .topbar {
+    position: sticky; top: 0; z-index: 10;
+    backdrop-filter: blur(10px);
+    background: rgba(11,11,12,0.7);
     border-bottom: 1px solid var(--rule);
-    padding-bottom: 36px;
-    margin-bottom: 36px;
   }
-  .eyebrow {
+  .topbar-inner {
+    max-width: 1280px; margin: 0 auto;
+    padding: 14px 32px;
+    display: flex; align-items: center; justify-content: space-between;
+    font-family: var(--mono); font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase;
+    color: var(--dim);
+  }
+  .topbar .brand { color: var(--fg); }
+  .topbar .brand .lol { color: var(--accent); }
+  .topbar a { text-decoration: none; color: var(--dim); transition: color 120ms; }
+  .topbar a:hover { color: var(--fg); }
+  .topbar a.topbar-cta { color: var(--fg); padding: 6px 12px; border: 1px solid var(--rule); border-radius: 999px; }
+  .topbar a.topbar-cta:hover { color: var(--accent); border-color: var(--accent); background: rgba(255,77,46,0.06); }
+
+  /* ---- Hero ---- */
+  .hero {
+    max-width: 1280px; margin: 0 auto;
+    padding: 64px 32px 40px;
+    display: grid;
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+    gap: 56px;
+    align-items: center;
+  }
+  .hero-left h1 {
+    font-family: var(--serif);
+    font-weight: 900;
+    font-size: clamp(52px, 7.4vw, 112px);
+    line-height: 0.95;
+    letter-spacing: -0.035em;
+    margin: 0;
+    font-variation-settings: "SOFT" 50, "WONK" 1;
+  }
+  .hero-left h1 .accent { color: var(--accent); font-style: italic; font-weight: 800; }
+  .hero-left .kicker {
     font-family: var(--mono);
     font-size: 12px;
-    letter-spacing: 0.18em;
-    text-transform: uppercase;
-    color: var(--dim);
-    margin: 0 0 14px;
-  }
-  h1 {
-    font-family: var(--serif);
-    font-weight: 700;
-    font-size: clamp(40px, 7vw, 64px);
-    line-height: 1.02;
-    letter-spacing: -0.02em;
-    margin: 0 0 8px;
-  }
-  h1 .lol { color: var(--accent); }
-  .subtitle {
-    font-style: italic;
-    color: var(--dim);
-    margin: 0;
-  }
-  .timer {
-    margin: 40px 0;
-    padding: 28px 24px;
-    border: 1px solid var(--rule);
-    border-radius: 4px;
-    text-align: center;
-    background: linear-gradient(180deg, rgba(255,255,255,0.02), transparent);
-  }
-  .timer-label {
-    font-family: var(--mono);
-    font-size: 11px;
     letter-spacing: 0.22em;
     text-transform: uppercase;
     color: var(--dim);
+    margin: 0 0 22px;
+    display: flex; align-items: center; gap: 12px;
+  }
+  .hero-left .kicker .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--accent); display: inline-block; box-shadow: 0 0 0 4px rgba(255,77,46,0.15); }
+  .hero-left .tagline {
+    font-style: italic;
+    color: var(--dim);
+    font-size: 22px;
+    margin: 24px 0 0;
+    max-width: 28ch;
+  }
+
+  /* ---- Timer card ---- */
+  .timer {
+    position: relative;
+    padding: 28px 32px 32px;
+    border: 1px solid var(--rule);
+    border-radius: 14px;
+    background: radial-gradient(120% 140% at 100% 0%, rgba(255,77,46,0.10), transparent 50%), var(--bg-2);
+    overflow: hidden;
+  }
+  .timer::after {
+    content: "";
+    position: absolute; inset: 0;
+    background: repeating-linear-gradient(90deg, rgba(255,255,255,0.03) 0 1px, transparent 1px 80px);
+    pointer-events: none;
+  }
+  .timer-head {
+    display: flex; justify-content: space-between; align-items: center;
+    font-family: var(--mono);
+    font-size: 11px; letter-spacing: 0.22em; text-transform: uppercase;
+    color: var(--dim);
     margin-bottom: 12px;
+  }
+  .timer-status {
+    display: inline-flex; align-items: center; gap: 8px;
+  }
+  .timer-status .blip {
+    width: 7px; height: 7px; border-radius: 50%;
+    background: var(--accent-soft);
+    box-shadow: 0 0 0 0 rgba(255,77,46,0.6);
+  }
+  .timer.live .timer-status .blip { background: var(--accent); animation: blip 1s ease-out infinite; }
+  @keyframes blip {
+    0%   { box-shadow: 0 0 0 0 rgba(255,77,46,0.6); }
+    100% { box-shadow: 0 0 0 10px rgba(255,77,46,0); }
   }
   .timer-value {
     font-family: var(--mono);
     font-weight: 600;
-    font-size: clamp(56px, 12vw, 104px);
-    letter-spacing: -0.02em;
-    line-height: 1;
+    font-size: clamp(72px, 11vw, 148px);
+    line-height: 0.95;
+    letter-spacing: -0.04em;
     font-variant-numeric: tabular-nums;
     color: var(--fg);
+    display: flex; align-items: baseline; gap: 2px;
   }
-  .timer.pre .timer-value { color: var(--accent-soft); }
+  .timer.pre  .timer-value { color: var(--accent-soft); }
   .timer.live .timer-value { color: var(--accent); }
   .timer.done .timer-value { color: var(--dim); }
-  .timer-note {
-    margin-top: 14px;
-    font-family: var(--mono);
-    font-size: 12px;
-    letter-spacing: 0.08em;
+  .timer-value .sign { font-size: 0.5em; transform: translateY(-0.15em); margin-right: 0.05em; opacity: 0.85; }
+  .timer-foot {
+    display: flex; justify-content: space-between; align-items: center; gap: 16px;
+    margin-top: 16px;
+    font-family: var(--mono); font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase;
     color: var(--dim);
   }
-  .manifesto p { margin: 0 0 1.1em; }
-  .manifesto p:first-child {
-    font-size: 1.15em;
+  .timer-progress {
+    margin-top: 14px;
+    height: 4px; width: 100%;
+    background: rgba(255,255,255,0.06);
+    border-radius: 4px;
+    overflow: hidden;
   }
+  .timer-progress > div {
+    height: 100%; width: 0%;
+    background: linear-gradient(90deg, var(--accent), #ff8a3d);
+    transition: width 300ms linear;
+  }
+
+  /* ---- Stats strip ---- */
+  .stats {
+    max-width: 1280px; margin: 0 auto;
+    padding: 32px;
+    display: grid; grid-template-columns: repeat(4, 1fr);
+    border-top: 1px solid var(--rule);
+    border-bottom: 1px solid var(--rule);
+  }
+  .stat { padding: 8px 0; }
+  .stat .n {
+    font-family: var(--serif); font-weight: 800;
+    font-size: clamp(36px, 4.4vw, 56px); line-height: 1;
+    letter-spacing: -0.02em;
+    font-variation-settings: "SOFT" 50, "WONK" 1;
+  }
+  .stat .n.accent { color: var(--accent); }
+  .stat .l {
+    font-family: var(--mono); font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase;
+    color: var(--dim); margin-top: 8px;
+  }
+
+  /* ---- Manifesto ---- */
+  .manifesto-wrap {
+    max-width: 1280px; margin: 0 auto;
+    padding: 72px 32px 56px;
+    display: grid;
+    grid-template-columns: minmax(0, 220px) minmax(0, 1fr);
+    gap: 48px;
+    align-items: start;
+  }
+  .manifesto-tag {
+    position: sticky; top: 80px;
+    font-family: var(--mono); font-size: 11px; letter-spacing: 0.24em; text-transform: uppercase;
+    color: var(--dim);
+  }
+  .manifesto-tag .n {
+    display: block; font-family: var(--serif); font-weight: 900;
+    color: var(--fg); font-size: 64px; line-height: 1; letter-spacing: -0.03em; margin-bottom: 12px;
+    font-variation-settings: "SOFT" 50, "WONK" 1;
+  }
+  .manifesto { max-width: 64ch; }
+  .manifesto > p:first-of-type::first-letter {
+    font-family: var(--serif); font-weight: 900;
+    float: left;
+    font-size: 5.5em;
+    line-height: 0.82;
+    padding: 6px 14px 0 0;
+    color: var(--accent);
+    font-variation-settings: "SOFT" 100, "WONK" 1;
+  }
+  .manifesto p { margin: 0 0 1.2em; font-size: 19px; }
+  .manifesto p.lead { font-size: 22px; line-height: 1.5; }
   .manifesto em { color: var(--accent-soft); font-style: italic; }
-  .pullquote {
-    border-left: 2px solid var(--accent);
-    padding-left: 18px;
-    margin: 28px 0;
-    font-style: italic;
-    color: #d8d8d8;
+  .manifesto .rule {
+    height: 1px; background: var(--rule); margin: 28px 0; border: 0;
   }
+  .pullquote {
+    margin: 36px 0;
+    font-family: var(--serif); font-weight: 800;
+    font-style: italic;
+    font-size: clamp(26px, 3vw, 36px);
+    line-height: 1.2; letter-spacing: -0.02em;
+    color: var(--fg);
+    border-left: 3px solid var(--accent);
+    padding: 4px 0 4px 22px;
+    font-variation-settings: "SOFT" 50, "WONK" 1;
+  }
+
+  /* ---- CTA ---- */
+  .cta {
+    border-top: 1px solid var(--rule);
+    background:
+      radial-gradient(60% 120% at 0% 50%, rgba(255,77,46,0.10), transparent 60%),
+      radial-gradient(60% 120% at 100% 50%, rgba(255,77,46,0.06), transparent 60%),
+      var(--bg);
+  }
+  .cta-inner {
+    max-width: 1280px; margin: 0 auto;
+    padding: 64px 32px;
+    display: grid;
+    grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+    gap: 48px;
+    align-items: center;
+  }
+  .cta-copy h2 {
+    font-family: var(--serif);
+    font-weight: 900;
+    font-size: clamp(36px, 4.6vw, 64px);
+    line-height: 1.0;
+    letter-spacing: -0.025em;
+    margin: 10px 0 18px;
+    font-variation-settings: "SOFT" 50, "WONK" 1;
+  }
+  .cta-copy .kicker {
+    font-family: var(--mono); font-size: 12px; letter-spacing: 0.22em; text-transform: uppercase;
+    color: var(--dim); display: inline-flex; align-items: center; gap: 12px; margin: 0;
+  }
+  .cta-copy .kicker .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--accent); display: inline-block; box-shadow: 0 0 0 4px rgba(255,77,46,0.15); }
+  .cta-sub { color: #c8c7c0; max-width: 60ch; margin: 0; font-size: 18px; }
+  .cta-sub code {
+    font-family: var(--mono); font-size: 0.92em;
+    padding: 2px 6px; border-radius: 4px;
+    background: rgba(255,255,255,0.06);
+    border: 1px solid var(--rule);
+    color: var(--accent-soft);
+  }
+  .cta-actions {
+    display: flex; flex-direction: column; gap: 12px; align-items: stretch;
+  }
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+    padding: 16px 22px;
+    font-family: var(--mono); font-size: 13px; letter-spacing: 0.14em; text-transform: uppercase;
+    text-decoration: none;
+    border-radius: 10px;
+    border: 1px solid var(--rule);
+    transition: transform 120ms ease, background 120ms ease, border-color 120ms ease, color 120ms ease, box-shadow 200ms ease;
+  }
+  .btn svg { width: 16px; height: 16px; fill: currentColor; }
+  .btn-primary {
+    background: var(--accent);
+    color: var(--bg);
+    border-color: var(--accent);
+    box-shadow: 0 10px 24px -10px rgba(255,77,46,0.6);
+  }
+  .btn-primary:hover { transform: translateY(-1px); box-shadow: 0 14px 28px -10px rgba(255,77,46,0.7); }
+  .btn-ghost { color: var(--fg); background: rgba(255,255,255,0.02); }
+  .btn-ghost:hover { color: var(--accent); border-color: var(--accent); background: rgba(255,77,46,0.06); }
+
+  /* ---- Footer ---- */
   footer {
     border-top: 1px solid var(--rule);
-    margin-top: 56px;
-    padding-top: 24px;
-    font-family: var(--mono);
-    font-size: 13px;
-    color: var(--dim);
-    display: flex;
-    justify-content: space-between;
-    gap: 16px;
-    flex-wrap: wrap;
+    background: var(--bg-2);
   }
-  footer a {
+  .footer-inner {
+    max-width: 1280px; margin: 0 auto;
+    padding: 36px 32px;
+    display: flex; justify-content: space-between; align-items: center;
+    gap: 24px; flex-wrap: wrap;
+    font-family: var(--mono); font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase;
+    color: var(--dim);
+  }
+  .repo {
+    display: inline-flex; align-items: center; gap: 10px;
+    padding: 10px 14px;
+    border: 1px solid var(--rule);
+    border-radius: 999px;
     color: var(--fg);
     text-decoration: none;
-    border-bottom: 1px solid var(--rule);
-    transition: border-color 120ms ease, color 120ms ease;
+    transition: border-color 120ms, color 120ms, background 120ms;
   }
-  footer a:hover { color: var(--accent); border-color: var(--accent); }
-  .repo {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-  }
+  .repo:hover { color: var(--accent); border-color: var(--accent); background: rgba(255,77,46,0.06); }
   .repo svg { width: 16px; height: 16px; fill: currentColor; }
-  ::selection { background: var(--accent); color: var(--bg); }
+
+  /* ---- Responsive ---- */
+  @media (max-width: 960px) {
+    .hero { grid-template-columns: 1fr; gap: 36px; padding-top: 48px; }
+    .stats { grid-template-columns: repeat(2, 1fr); gap: 24px 16px; }
+    .manifesto-wrap { grid-template-columns: 1fr; gap: 28px; padding-top: 48px; }
+    .manifesto-tag { position: static; }
+    .manifesto-tag .n { font-size: 48px; }
+    .cta-inner { grid-template-columns: 1fr; gap: 28px; padding: 48px 32px; }
+    .cta-actions { flex-direction: row; flex-wrap: wrap; }
+  }
+  @media (max-width: 520px) {
+    .topbar-inner, .hero, .stats, .manifesto-wrap, .footer-inner { padding-left: 20px; padding-right: 20px; }
+    .timer { padding: 22px; }
+  }
 </style>
 </head>
 <body>
-<main>
-  <header>
-    <p class="eyebrow">100games<span style="color:var(--accent)">.lol</span></p>
-    <h1>The 100-Game<br/>Challenge<span class="lol">.</span></h1>
-    <p class="subtitle">100 minutes. 100 games. One towering monument to slop.</p>
-  </header>
 
-  <section class="timer" id="timer" aria-live="polite">
-    <div class="timer-label" id="timer-label">Starts in</div>
-    <div class="timer-value" id="timer-value">--:--</div>
-    <div class="timer-note" id="timer-note">2026-05-11 · 15:05 EDT</div>
-  </section>
+<div class="topbar">
+  <div class="topbar-inner">
+    <span class="brand">100games<span class="lol">.lol</span></span>
+    <span>v0.0.1 · made under duress</span>
+    <a class="topbar-cta" href="https://github.com/phulin/100games/fork" target="_blank" rel="noopener">fork the repo →</a>
+  </div>
+</div>
 
+<section class="hero">
+  <div class="hero-left">
+    <p class="kicker"><span class="dot"></span> a game jam · 2026-05-11 · 15:05 edt</p>
+    <h1>The<br/>100&#8209;Game<br/>Challenge<span class="accent">.</span></h1>
+    <p class="tagline">100 minutes. 100 games. One towering monument to slop.</p>
+  </div>
+
+  <div class="timer" id="timer">
+    <div class="timer-head">
+      <span class="timer-status"><span class="blip"></span><span id="timer-label">Starts in</span></span>
+      <span id="timer-clock">15:05 EDT</span>
+    </div>
+    <div class="timer-value"><span class="sign" id="timer-sign"></span><span id="timer-value">--:--</span></div>
+    <div class="timer-progress"><div id="timer-bar"></div></div>
+    <div class="timer-foot">
+      <span id="timer-note">consistent across all viewers</span>
+      <span id="timer-meta">100:00 budget</span>
+    </div>
+  </div>
+</section>
+
+<section class="stats" aria-label="stats">
+  <div class="stat"><div class="n">100</div><div class="l">minutes</div></div>
+  <div class="stat"><div class="n accent">100</div><div class="l">games (target)</div></div>
+  <div class="stat"><div class="n">∞</div><div class="l">questionable prompts</div></div>
+  <div class="stat"><div class="n">0</div><div class="l">software engineering</div></div>
+</section>
+
+<section class="manifesto-wrap">
+  <aside class="manifesto-tag">
+    <span class="n">§</span>
+    The Manifesto
+  </aside>
   <article class="manifesto">
-    <p>Welcome to the 100-Game Challenge, the game jam where ambition, taste, and basic software engineering have all been politely escorted from the building.</p>
+    <p class="lead">Welcome to the 100-Game Challenge, the game jam where ambition, taste, and basic software engineering have all been politely escorted from the building.</p>
 
     <p>Participants have 100 minutes to make 100 games, preferably with as much AI assistance, questionable prompting, and &ldquo;ship it before anyone notices&rdquo; energy as possible.</p>
 
@@ -156,44 +387,63 @@
 
     <p>The goal is to build a towering monument to AI slop&mdash;made by AI slop, for AI slop, in the proud tradition of asking a chatbot to make Pong and receiving a tax simulator with jump physics.</p>
 
+    <hr class="rule"/>
+
     <p>But this is not merely about surrendering <em>how</em> we build. It is about radically relinquishing control over <em>what</em> we build at all: letting the machine hallucinate the premise, invent the mechanics, misunderstand the brief, and then confidently name the result something like <em>Goblin Mortgage Arena 4</em>.</p>
 
     <p class="pullquote">We are not using AI to realize our creative vision.</p>
 
     <p>We are experiencing AI psychosis from the other side: not because the machine has become too human, but because we have agreed to become its unpaid interns&mdash;obediently discovering what happens when it stops asking &ldquo;How can I help?&rdquo; and starts asking, &ldquo;What if this was a rhythm game about divorce?&rdquo;</p>
   </article>
+</section>
 
-  <footer>
+<section class="cta">
+  <div class="cta-inner">
+    <div class="cta-copy">
+      <p class="kicker"><span class="dot"></span> to enter</p>
+      <h2>Fork the repo. Ship the slop.</h2>
+      <p class="cta-sub">Fork <code>phulin/100games</code>, implement your games, and push them straight to production before the timer hits zero. No PRs. No code review. No staging. No directory hygiene. Ship to <code>main</code>, deploy to the open internet, let strangers play it. There is only the monument.</p>
+    </div>
+    <div class="cta-actions">
+      <a class="btn btn-primary" href="https://github.com/phulin/100games/fork" target="_blank" rel="noopener">
+        <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 3.25a.75.75 0 1 1-1.5 0 .75.75 0 0 1 1.5 0Zm0 2.122a2.25 2.25 0 1 0-1.5 0v.878A2.25 2.25 0 0 0 5.75 8.5h1.5v2.128a2.251 2.251 0 1 0 1.5 0V8.5h1.5a2.25 2.25 0 0 0 2.25-2.25v-.878a2.25 2.25 0 1 0-1.5 0v.878a.75.75 0 0 1-.75.75h-4.5A.75.75 0 0 1 5 6.25v-.878ZM11.25 3.25a.75.75 0 1 1 1.5 0 .75.75 0 0 1-1.5 0ZM8 12a.75.75 0 1 1 0 1.5A.75.75 0 0 1 8 12Z"/></svg>
+        Fork on GitHub
+      </a>
+      <a class="btn btn-ghost" href="https://github.com/phulin/100games" target="_blank" rel="noopener">View repo →</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-inner">
     <a class="repo" href="https://github.com/phulin/100games" target="_blank" rel="noopener">
       <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>
       github.com/phulin/100games
     </a>
-    <span>made under duress · <span id="status-pill">prompt staring back</span></span>
-  </footer>
-</main>
+    <span>the prompt box is staring back</span>
+  </div>
+</footer>
 
 <script>
-  // Jam start: 2026-05-11 15:05 EDT (-04:00). 100 minutes long.
-  const START_MS = Date.parse("2026-05-11T15:05:00-04:00");
+  const START_MS    = Date.parse("2026-05-11T15:05:00-04:00");
   const DURATION_MS = 100 * 60 * 1000;
-  const END_MS = START_MS + DURATION_MS;
+  const END_MS      = START_MS + DURATION_MS;
 
   const elTimer = document.getElementById("timer");
   const elLabel = document.getElementById("timer-label");
   const elValue = document.getElementById("timer-value");
+  const elSign  = document.getElementById("timer-sign");
+  const elBar   = document.getElementById("timer-bar");
   const elNote  = document.getElementById("timer-note");
-  const elPill  = document.getElementById("status-pill");
+  const elMeta  = document.getElementById("timer-meta");
 
-  function fmt(ms, signed) {
-    const negative = ms < 0;
-    const abs = Math.abs(ms);
-    const totalSeconds = Math.floor(abs / 1000);
+  function fmt(absMs) {
+    const totalSeconds = Math.floor(absMs / 1000);
     const h = Math.floor(totalSeconds / 3600);
     const m = Math.floor((totalSeconds % 3600) / 60);
     const s = totalSeconds % 60;
     const pad = n => String(n).padStart(2, "0");
-    const core = h > 0 ? `${h}:${pad(m)}:${pad(s)}` : `${pad(m)}:${pad(s)}`;
-    return (signed && negative ? "−" : "") + core;
+    return h > 0 ? `${h}:${pad(m)}:${pad(s)}` : `${pad(m)}:${pad(s)}`;
   }
 
   function tick() {
@@ -202,19 +452,28 @@
     if (now < START_MS) {
       elTimer.classList.add("pre");
       elLabel.textContent = "Starts in";
-      elValue.textContent = fmt(now - START_MS, true); // negative
-      elPill.textContent = "prompt staring back";
+      elSign.textContent = "−";
+      elValue.textContent = fmt(START_MS - now);
+      elBar.style.width = "0%";
+      elMeta.textContent = "100:00 budget";
+      elNote.textContent = "consistent across all viewers";
     } else if (now < END_MS) {
       elTimer.classList.add("live");
-      elLabel.textContent = "Time remaining";
-      elValue.textContent = fmt(END_MS - now, false);
-      elPill.textContent = "shipping in progress";
+      elLabel.textContent = "Live · time remaining";
+      elSign.textContent = "";
+      elValue.textContent = fmt(END_MS - now);
+      const elapsed = (now - START_MS) / DURATION_MS;
+      elBar.style.width = `${(elapsed * 100).toFixed(2)}%`;
+      elMeta.textContent = "ship before it ships you";
+      elNote.textContent = "consistent across all viewers";
     } else {
       elTimer.classList.add("done");
       elLabel.textContent = "Time's up";
+      elSign.textContent = "";
       elValue.textContent = "00:00";
+      elBar.style.width = "100%";
+      elMeta.textContent = "monument complete";
       elNote.textContent = "the slop is the deliverable";
-      elPill.textContent = "monument complete";
     }
   }
 
