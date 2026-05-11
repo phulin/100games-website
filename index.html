@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>100-Game Challenge</title>
+<meta name="description" content="100 minutes. 100 games. A towering monument to AI slop." />
+<meta property="og:title" content="100-Game Challenge" />
+<meta property="og:description" content="100 minutes. 100 games. A towering monument to AI slop." />
+<meta property="og:url" content="https://100games.lol" />
+<meta name="theme-color" content="#0a0a0a" />
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22><text y=%22.9em%22 font-size=%2256%22>100</text></svg>" />
+<style>
+  :root {
+    --bg: #0a0a0a;
+    --fg: #f2f2f2;
+    --dim: #8a8a8a;
+    --accent: #ff3b30;
+    --accent-soft: #ffb3ae;
+    --rule: #222;
+    --mono: ui-monospace, "SF Mono", "JetBrains Mono", Menlo, Consolas, monospace;
+    --serif: "Iowan Old Style", "Palatino Linotype", "URW Palladio L", P052, Palatino, "Book Antiqua", serif;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; background: var(--bg); color: var(--fg); }
+  body {
+    font-family: var(--serif);
+    font-size: 18px;
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+  main { max-width: 720px; margin: 0 auto; padding: 56px 28px 96px; }
+  header {
+    border-bottom: 1px solid var(--rule);
+    padding-bottom: 36px;
+    margin-bottom: 36px;
+  }
+  .eyebrow {
+    font-family: var(--mono);
+    font-size: 12px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--dim);
+    margin: 0 0 14px;
+  }
+  h1 {
+    font-family: var(--serif);
+    font-weight: 700;
+    font-size: clamp(40px, 7vw, 64px);
+    line-height: 1.02;
+    letter-spacing: -0.02em;
+    margin: 0 0 8px;
+  }
+  h1 .lol { color: var(--accent); }
+  .subtitle {
+    font-style: italic;
+    color: var(--dim);
+    margin: 0;
+  }
+  .timer {
+    margin: 40px 0;
+    padding: 28px 24px;
+    border: 1px solid var(--rule);
+    border-radius: 4px;
+    text-align: center;
+    background: linear-gradient(180deg, rgba(255,255,255,0.02), transparent);
+  }
+  .timer-label {
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--dim);
+    margin-bottom: 12px;
+  }
+  .timer-value {
+    font-family: var(--mono);
+    font-weight: 600;
+    font-size: clamp(56px, 12vw, 104px);
+    letter-spacing: -0.02em;
+    line-height: 1;
+    font-variant-numeric: tabular-nums;
+    color: var(--fg);
+  }
+  .timer.pre .timer-value { color: var(--accent-soft); }
+  .timer.live .timer-value { color: var(--accent); }
+  .timer.done .timer-value { color: var(--dim); }
+  .timer-note {
+    margin-top: 14px;
+    font-family: var(--mono);
+    font-size: 12px;
+    letter-spacing: 0.08em;
+    color: var(--dim);
+  }
+  .manifesto p { margin: 0 0 1.1em; }
+  .manifesto p:first-child {
+    font-size: 1.15em;
+  }
+  .manifesto em { color: var(--accent-soft); font-style: italic; }
+  .pullquote {
+    border-left: 2px solid var(--accent);
+    padding-left: 18px;
+    margin: 28px 0;
+    font-style: italic;
+    color: #d8d8d8;
+  }
+  footer {
+    border-top: 1px solid var(--rule);
+    margin-top: 56px;
+    padding-top: 24px;
+    font-family: var(--mono);
+    font-size: 13px;
+    color: var(--dim);
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+  footer a {
+    color: var(--fg);
+    text-decoration: none;
+    border-bottom: 1px solid var(--rule);
+    transition: border-color 120ms ease, color 120ms ease;
+  }
+  footer a:hover { color: var(--accent); border-color: var(--accent); }
+  .repo {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .repo svg { width: 16px; height: 16px; fill: currentColor; }
+  ::selection { background: var(--accent); color: var(--bg); }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <p class="eyebrow">100games<span style="color:var(--accent)">.lol</span></p>
+    <h1>The 100-Game<br/>Challenge<span class="lol">.</span></h1>
+    <p class="subtitle">100 minutes. 100 games. One towering monument to slop.</p>
+  </header>
+
+  <section class="timer" id="timer" aria-live="polite">
+    <div class="timer-label" id="timer-label">Starts in</div>
+    <div class="timer-value" id="timer-value">--:--</div>
+    <div class="timer-note" id="timer-note">2026-05-11 · 15:05 EDT</div>
+  </section>
+
+  <article class="manifesto">
+    <p>Welcome to the 100-Game Challenge, the game jam where ambition, taste, and basic software engineering have all been politely escorted from the building.</p>
+
+    <p>Participants have 100 minutes to make 100 games, preferably with as much AI assistance, questionable prompting, and &ldquo;ship it before anyone notices&rdquo; energy as possible.</p>
+
+    <p>The goal is not polish. The goal is not balance. The goal is not even, strictly speaking, &ldquo;games.&rdquo;</p>
+
+    <p>The goal is to build a towering monument to AI slop&mdash;made by AI slop, for AI slop, in the proud tradition of asking a chatbot to make Pong and receiving a tax simulator with jump physics.</p>
+
+    <p>But this is not merely about surrendering <em>how</em> we build. It is about radically relinquishing control over <em>what</em> we build at all: letting the machine hallucinate the premise, invent the mechanics, misunderstand the brief, and then confidently name the result something like <em>Goblin Mortgage Arena 4</em>.</p>
+
+    <p class="pullquote">We are not using AI to realize our creative vision.</p>
+
+    <p>We are experiencing AI psychosis from the other side: not because the machine has become too human, but because we have agreed to become its unpaid interns&mdash;obediently discovering what happens when it stops asking &ldquo;How can I help?&rdquo; and starts asking, &ldquo;What if this was a rhythm game about divorce?&rdquo;</p>
+  </article>
+
+  <footer>
+    <a class="repo" href="https://github.com/phulin/100games" target="_blank" rel="noopener">
+      <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>
+      github.com/phulin/100games
+    </a>
+    <span>made under duress · <span id="status-pill">prompt staring back</span></span>
+  </footer>
+</main>
+
+<script>
+  // Jam start: 2026-05-11 15:05 EDT (-04:00). 100 minutes long.
+  const START_MS = Date.parse("2026-05-11T15:05:00-04:00");
+  const DURATION_MS = 100 * 60 * 1000;
+  const END_MS = START_MS + DURATION_MS;
+
+  const elTimer = document.getElementById("timer");
+  const elLabel = document.getElementById("timer-label");
+  const elValue = document.getElementById("timer-value");
+  const elNote  = document.getElementById("timer-note");
+  const elPill  = document.getElementById("status-pill");
+
+  function fmt(ms, signed) {
+    const negative = ms < 0;
+    const abs = Math.abs(ms);
+    const totalSeconds = Math.floor(abs / 1000);
+    const h = Math.floor(totalSeconds / 3600);
+    const m = Math.floor((totalSeconds % 3600) / 60);
+    const s = totalSeconds % 60;
+    const pad = n => String(n).padStart(2, "0");
+    const core = h > 0 ? `${h}:${pad(m)}:${pad(s)}` : `${pad(m)}:${pad(s)}`;
+    return (signed && negative ? "−" : "") + core;
+  }
+
+  function tick() {
+    const now = Date.now();
+    elTimer.classList.remove("pre", "live", "done");
+    if (now < START_MS) {
+      elTimer.classList.add("pre");
+      elLabel.textContent = "Starts in";
+      elValue.textContent = fmt(now - START_MS, true); // negative
+      elPill.textContent = "prompt staring back";
+    } else if (now < END_MS) {
+      elTimer.classList.add("live");
+      elLabel.textContent = "Time remaining";
+      elValue.textContent = fmt(END_MS - now, false);
+      elPill.textContent = "shipping in progress";
+    } else {
+      elTimer.classList.add("done");
+      elLabel.textContent = "Time's up";
+      elValue.textContent = "00:00";
+      elNote.textContent = "the slop is the deliverable";
+      elPill.textContent = "monument complete";
+    }
+  }
+
+  tick();
+  setInterval(tick, 250);
+</script>
+</body>
+</html>
